@@ -1,0 +1,113 @@
+{
+  "modul": "sehim",
+  "baslik": "Kiriş Sehim Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sehim_mm",
+  "birim": "mm",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "malzeme",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Beton",
+        "Çelik"
+      ],
+      "varsayilan": "Çelik"
+    },
+    {
+      "ad": "kesit_tipi",
+      "tip": "kategori",
+      "secenekler": [
+        "Dikdörtgen",
+        "HEA",
+        "IPE",
+        "T-Kesit"
+      ],
+      "varsayilan": "HEA"
+    },
+    {
+      "ad": "aciklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.1,
+      "max": 12.0,
+      "medyan": 7.1
+    },
+    {
+      "ad": "yayili_yuk_kNm",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 5.1,
+      "max": 79.6,
+      "medyan": 38.849999999999994
+    },
+    {
+      "ad": "noktasal_yuk_kN",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 148.7,
+      "medyan": 52.8
+    },
+    {
+      "ad": "kesit_genislik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.1,
+      "max": 0.4,
+      "medyan": 0.23
+    },
+    {
+      "ad": "kesit_yukseklik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.8,
+      "medyan": 0.525
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 4.735134286800473,
+    "rmse": 8.567834992166837,
+    "r2": 0.8857842881463307
+  },
+  "taban": {
+    "mae": 19.7975831875,
+    "rmse": 25.586821723538097,
+    "r2": -0.01862973496237519
+  },
+  "algoritma": "Ridge + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "ridge_alpha": 1.0,
+    "rastgele_orman": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "gradient_boosting": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "subsample": 0.9,
+      "min_samples_leaf": 2
+    },
+    "log_hedef": true
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Model yalnızca elastik bölgedeki basit mesnetli kiriş davranışını öğrenmiştir; çatlamış kesit ve sünme etkilerini hesaba katmaz.",
+    "Eğitim aralığı dışındaki çok narin kesitlerde veya aşırı büyük açıklıklarda sehim tahminleri gerçek değerden uzaklaşabilir."
+  ],
+  "veri_ozeti": "2f36fdee1cd042b880939ffb6e525d9d07e30feb73486c72c6911bd0b3fa3fbc",
+  "paket_no": 2023232026,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
