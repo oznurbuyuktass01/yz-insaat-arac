@@ -1,0 +1,102 @@
+{
+  "modul": "maliyet",
+  "baslik": "İnşaat Maliyet Tahmini",
+  "gorev": "regresyon",
+  "hedef": "toplam_maliyet_TL",
+  "birim": "TL",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 315.0,
+      "max": 3484.0,
+      "medyan": 1891.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "A"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "Mersin"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 13292116.570236608,
+    "rmse": 18319287.147706654,
+    "r2": 0.9347809132305571
+  },
+  "taban": {
+    "mae": 56910313.359375,
+    "rmse": 72006602.2917182,
+    "r2": -0.007632601845925402
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "ridge_alpha": 1.0,
+    "rastgele_orman": {
+      "n_estimators": 250,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "gradient_boosting": {
+      "n_estimators": 250,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.9,
+      "min_samples_leaf": 2
+    },
+    "log_hedef": true
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Eğitim verisindeki şehir ve inşaat alanı aralıklarının dışındaki çok büyük ölçekli özel projelerde tahmin hatası artabilir.",
+    "Yüksek enflasyon dönemlerindeki ani malzeme fiyat dalgalanmaları ve özel mimari işçilik detayları model girdilerinde yer almamaktadır."
+  ],
+  "veri_ozeti": "8a99d4c9f04d8fcf37e9d4c43ce16c998a3df41c18a08e5de350c0f87c8d7d65",
+  "paket_no": 2023232026,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
