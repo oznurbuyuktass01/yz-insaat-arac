@@ -1,0 +1,133 @@
+{
+  "modul": "hasar",
+  "baslik": "Bina Hasar Seviyesi Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "hasar_seviyesi",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "yapi_turu",
+      "tip": "kategori",
+      "secenekler": [
+        "Ahşap",
+        "Betonarme",
+        "Yığma",
+        "Çelik"
+      ],
+      "varsayilan": "Betonarme"
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 1.0,
+      "max": 12.0,
+      "medyan": 3.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 1970.0,
+      "max": 2022.0,
+      "medyan": 2004.0
+    },
+    {
+      "ad": "deprem_bolgesi",
+      "tip": "kategori",
+      "secenekler": [
+        "1. Derece",
+        "2. Derece",
+        "3. Derece"
+      ],
+      "varsayilan": "2. Derece"
+    },
+    {
+      "ad": "pga_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.049,
+      "max": 0.8,
+      "medyan": 0.1935
+    },
+    {
+      "ad": "catl_yogunluk",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.02,
+      "max": 0.99,
+      "medyan": 0.409
+    },
+    {
+      "ad": "deformasyon_yuzde",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.06,
+      "max": 8.0,
+      "medyan": 0.865
+    },
+    {
+      "ad": "doseme_hasari",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 1.0,
+      "medyan": 0.0
+    },
+    {
+      "ad": "kolon_hasari",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 1.0,
+      "medyan": 0.0
+    }
+  ],
+  "siniflar": {
+    "0": "Hasarsız",
+    "1": "Hafif",
+    "2": "Orta",
+    "3": "Ağır",
+    "4": "Yıkık"
+  },
+  "cv": {
+    "accuracy": 0.865,
+    "bir_sinif_dogrulugu": 1.0
+  },
+  "taban": {
+    "accuracy": 0.3375,
+    "bir_sinif_dogrulugu": 0.6325
+  },
+  "algoritma": "Rastgele Orman",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "lojistik": {
+      "C": 1.0,
+      "max_iter": 1000
+    },
+    "rastgele_orman": {
+      "n_estimators": 250,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt"
+    },
+    "gradient_boosting": {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.9
+    }
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Yalnızca dış yüzey çatlak yoğunluğu ve genel yapı parametrelerine dayanır; taşıyıcı sistemdeki iç donatı korozyonunu göremez.",
+    "Birbirine komşu hasar seviyeleri arasındaki sınır değerlerde (örneğin orta ve ağır hasar geçişinde) sınıflandırma hatası oluşabilir."
+  ],
+  "veri_ozeti": "f70e5ded3288a83c7f4dacc88c72e3dab3226d9643d1c165b422414bdcb22e28",
+  "paket_no": 2023232026,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
