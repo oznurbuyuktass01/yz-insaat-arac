@@ -1,0 +1,101 @@
+{
+  "modul": "sure",
+  "baslik": "Yapım Süresi Tahmini",
+  "gorev": "regresyon",
+  "hedef": "sure_ay",
+  "birim": "ay",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "alan_m2",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 300.0,
+      "max": 3499.0,
+      "medyan": 1887.5
+    },
+    {
+      "ad": "kat_sayisi",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2.0,
+      "max": 15.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "insaat_yili",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 2015.0,
+      "max": 2024.0,
+      "medyan": 2019.0
+    },
+    {
+      "ad": "zemin_sinifi",
+      "tip": "kategori",
+      "secenekler": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "varsayilan": "B"
+    },
+    {
+      "ad": "sehir",
+      "tip": "kategori",
+      "secenekler": [
+        "Adana",
+        "Ankara",
+        "Antalya",
+        "Bursa",
+        "Konya",
+        "Mersin",
+        "İstanbul",
+        "İzmir"
+      ],
+      "varsayilan": "İzmir"
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 2.0986247926006665,
+    "rmse": 2.783887636617524,
+    "r2": 0.847649468330193
+  },
+  "taban": {
+    "mae": 5.98806875,
+    "rmse": 7.140167600230052,
+    "r2": -0.002206884328395331
+  },
+  "algoritma": "Gradient Boosting + log hedef",
+  "parametreler": {
+    "on_isleme": "OneHotEncoder + StandardScaler",
+    "hedef_donusumu": "log",
+    "rastgele_orman": {
+      "n_estimators": 250,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "gradient_boosting": {
+      "n_estimators": 250,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.9,
+      "min_samples_leaf": 2
+    },
+    "log_hedef": true
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Şantiyedeki olumsuz hava koşulları, ruhsat gecikmeleri ve tedarik zinciri kesintileri gibi saha dışı etkenler modelde bulunmamaktadır.",
+    "Eğitim veri setindeki kat sayısı ve toplam inşaat alanı sınırlarının dışındaki projelerde süre tahminleri sapma gösterebilir."
+  ],
+  "veri_ozeti": "92e730a4ddcf229878baea4c96acaa090649e7fff8fed5d438f3d3790c13a33e",
+  "paket_no": 2023232026,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
