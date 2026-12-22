@@ -1,0 +1,105 @@
+{
+  "modul": "zemin",
+  "baslik": "Sıvılaşma Riski Tahmini",
+  "gorev": "siniflandirma",
+  "hedef": "sivilasma",
+  "birim": "",
+  "olcut": "accuracy",
+  "girdiler": [
+    {
+      "ad": "PGA_g",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.2,
+      "max": 0.4,
+      "medyan": 0.3
+    },
+    {
+      "ad": "derinlik_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.5,
+      "max": 15.0,
+      "medyan": 7.5
+    },
+    {
+      "ad": "gwt_m",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 1.0,
+      "max": 3.0,
+      "medyan": 2.0
+    },
+    {
+      "ad": "N1_60",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 2.5,
+      "max": 106.0,
+      "medyan": 28.25
+    },
+    {
+      "ad": "ince_dane_yuzde",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 0.0,
+      "max": 34.0,
+      "medyan": 9.0
+    },
+    {
+      "ad": "sigma_v_eff_kPa",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 20.4,
+      "max": 174.4,
+      "medyan": 86.8
+    }
+  ],
+  "siniflar": {
+    "0": "Sıvılaşma beklenmiyor",
+    "1": "Sıvılaşma riski var"
+  },
+  "cv": {
+    "accuracy": 0.8723404255319149,
+    "recall_pozitif": 0.9016393442622951,
+    "precision_pozitif": 0.8208955223880597
+  },
+  "taban": {
+    "accuracy": 0.5673758865248227,
+    "recall_pozitif": 0.0,
+    "precision_pozitif": 0.0
+  },
+  "algoritma": "Lojistik Regresyon",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "lojistik": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 1000
+    },
+    "rastgele_orman": {
+      "n_estimators": 250,
+      "max_depth": 8,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    },
+    "gradient_boosting": {
+      "n_estimators": 200,
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "subsample": 0.9
+    }
+  },
+  "n_egitim": 282,
+  "sinirlar": [
+    "Model yalnızca standart penetrasyon (SPT) ve temel gerilme parametrelerini kullanır; kil içeriği ve plastisite indisi gibi detayları içermez.",
+    "Yeraltı su seviyesinin mevsimsel olarak hızlı değiştiği veya tabakalı heterojen zemin profillerinde tahmin güvenilirliği azalır."
+  ],
+  "veri_ozeti": "144c56e5202525978f7cde73216279cc8c8179e4ef441ec9c2222853ac3fee1a",
+  "paket_no": 2023232026,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
