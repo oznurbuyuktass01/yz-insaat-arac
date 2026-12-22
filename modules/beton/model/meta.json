@@ -1,0 +1,125 @@
+{
+  "modul": "beton",
+  "baslik": "Beton Dayanımı Tahmini",
+  "gorev": "regresyon",
+  "hedef": "dayanim_MPa",
+  "birim": "MPa",
+  "olcut": "r2",
+  "girdiler": [
+    {
+      "ad": "cimento_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 120.6,
+      "max": 533.6,
+      "medyan": 299.1
+    },
+    {
+      "ad": "curuf_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 296.3,
+      "medyan": 62.95
+    },
+    {
+      "ad": "kul_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 200.0,
+      "medyan": 33.95
+    },
+    {
+      "ad": "su_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 125.2,
+      "max": 225.0,
+      "medyan": 175.60000000000002
+    },
+    {
+      "ad": "superakiskan_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 0.0,
+      "max": 19.95,
+      "medyan": 8.38
+    },
+    {
+      "ad": "iri_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 847.8,
+      "max": 1385.2,
+      "medyan": 1065.3
+    },
+    {
+      "ad": "ince_agrega_kg",
+      "tip": "sayi",
+      "tamsayi": false,
+      "min": 451.1,
+      "max": 872.7,
+      "medyan": 628.65
+    },
+    {
+      "ad": "yas_gun",
+      "tip": "sayi",
+      "tamsayi": true,
+      "min": 3.0,
+      "max": 365.0,
+      "medyan": 28.0
+    }
+  ],
+  "siniflar": null,
+  "cv": {
+    "mae": 3.882901871424642,
+    "rmse": 4.953116795269087,
+    "r2": 0.9149695201760641
+  },
+  "taban": {
+    "mae": 14.10933265625,
+    "rmse": 17.029828156279848,
+    "r2": -0.005166540042471857
+  },
+  "algoritma": "Gradient Boosting",
+  "parametreler": {
+    "on_isleme": "StandardScaler",
+    "ridge_alpha": 1.0,
+    "rastgele_orman": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "gradient_boosting": {
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "subsample": 0.9,
+      "min_samples_leaf": 2
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        32,
+        16
+      ],
+      "alpha": 0.01,
+      "learning_rate_init": 0.005,
+      "max_iter": 1000,
+      "early_stopping": true,
+      "random_state": 42
+    }
+  },
+  "n_egitim": 400,
+  "sinirlar": [
+    "Kür sıcaklığı, ortam nemi ve agrega granülometrisi gibi şantiye koşulları veri setinde yer almadığından saha dayanımı farklılık gösterebilir.",
+    "Eğitim veri setindeki bağlayıcı oranlarının ve numune yaşının dışındaki özel karışımlarda tahmin hatası artabilir."
+  ],
+  "veri_ozeti": "376849e189dc14bd51d2df3b546a8a31d3318119dba236da91de7c4bf8268815",
+  "paket_no": 2023232026,
+  "sklearn_versiyonu": "1.6.1",
+  "pandas_versiyonu": "2.2.3",
+  "python_versiyonu": "3.13.18",
+  "tarih": "2026-12-12"
+}
